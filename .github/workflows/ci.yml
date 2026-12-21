@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: grocery-store-admin
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/grocery-shared-contracts
+          path: grocery-shared-contracts
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            grocery-store-admin/package-lock.json
+            grocery-shared-contracts/package-lock.json
+      - name: Install and build shared contracts
+        working-directory: grocery-shared-contracts
+        run: npm ci && npm run build
+      - name: Install admin app dependencies
+        working-directory: grocery-store-admin
+        run: npm ci
+      - name: Typecheck
+        working-directory: grocery-store-admin
+        run: npm run typecheck
+      - name: Lint
+        working-directory: grocery-store-admin
+        run: npm run lint
+      - name: Build
+        working-directory: grocery-store-admin
+        run: npm run build
+      - name: Test
+        working-directory: grocery-store-admin
+        run: npm test

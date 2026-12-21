@@ -1,0 +1,67 @@
+/* FreshPick Ops design tokens — mirrors DESIGN.md */
+:root {
+  /* Brand & semantic palette */
+  --color-primary: #047857;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #ecfdf5;
+  --color-on-primary-container: #065f46;
+
+  --color-secondary: #334155;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #f1f5f9;
+  --color-on-secondary-container: #1e293b;
+
+  --color-surface: #f7f8fa;
+  --color-on-surface: #0f172a;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f8fafc;
+  --color-surface-container: #f1f5f9;
+  --color-surface-container-high: #e2e8f0;
+  --color-on-surface-variant: #475569;
+
+  --color-outline: #cbd5e1;
+  --color-outline-variant: #e2e8f0;
+
+  --color-info: #1d4ed8;
+  --color-on-info: #ffffff;
+  --color-info-container: #eff6ff;
+  --color-on-info-container: #1e40af;
+
+  --color-warning: #b45309;
+  --color-on-warning: #ffffff;
+  --color-warning-container: #fffbeb;
+  --color-on-warning-container: #92400e;
+
+  --color-error: #be123c;
+  --color-on-error: #ffffff;
+  --color-error-container: #fff1f2;
+  --color-on-error-container: #9f1239;
+
+  --color-neutral-badge: #475569;
+  --color-on-neutral-badge: #ffffff;
+  --color-neutral-badge-container: #f1f5f9;
+  --color-on-neutral-badge-container: #334155;
+
+  /* Typography */
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Spline Sans Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  /* Spacing scale (4px / 8px rhythm) */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --sidebar-width: 240px;
+  --topbar-height: 56px;
+
+  /* Radii */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  /* Motion */
+  --motion-state: 100ms ease-out;
+  --motion-surface: 180ms cubic-bezier(0.2, 0, 0, 1);
+}
